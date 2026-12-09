@@ -4,6 +4,8 @@ A dynamic island for Windows 11. A 186 × 40 pill sits at the top of the screen
 showing the time. Hover, and it springs open into a 720 × 296 panel with files,
 live hardware sensors, a focus timer and settings. Move away and it folds back.
 
+**[Website](https://drift-c5b.pages.dev)** · **[Download for Windows 11](https://github.com/fazerondo1-stack/drift/releases/latest)**
+
 ![Drift performance panel](site/assets/shot-perf.png)
 
 ## What is in it
