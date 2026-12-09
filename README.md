@@ -82,8 +82,9 @@ node scripts/site-shots.mjs
 npx wrangler pages deploy site --project-name drift --branch main
 ```
 
-The installer is 98.7 MB, above Cloudflare Pages' 25 MiB per-file limit, so the
-download is served from R2 and the page links to it directly.
+The installer is 98.7 MB, above Cloudflare Pages' 25 MiB per-file limit, so it is
+published as a GitHub release asset and the page links straight to it. No
+bandwidth fees, no card, 2 GB per file.
 
 ## Structure
 
