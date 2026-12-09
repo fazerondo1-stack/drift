@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Drift — a dynamic island for Windows 11</title>
+<meta name="description" content="Drift is a dynamic island for Windows 11. One line at the top of your screen that opens into files, live hardware sensors and a focus timer — on hover, then gone." />
+<meta name="theme-color" content="#08080a" />
+<link rel="icon" href="/assets/icon.png" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<meta property="og:title" content="Drift — a dynamic island for Windows 11" />
+<meta property="og:description" content="Hover. Search files, watch your hardware, start a focus session. Then it folds away." />
+<meta property="og:image" content="/assets/shot-home.png" />
+<meta property="og:type" content="website" />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mark" viewBox="0 0 1024 1024">
+    <path d="M 300 272 H 620 C 752 272 840 368 840 504 C 840 634 760 722 640 742 L 556 486 C 636 500 706 512 746 486 C 776 466 760 414 706 396 C 686 389 664 386 640 386 H 410 Z" />
+    <path d="M 330 570 H 510 L 390 800 H 210 Z" />
+  </symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.2l1.8 2h7.9a2 2 0 0 1 2 2v8.4a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12.5h3.6L9 6l3.6 12L15 12.5h6"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v4l2.4 1.6M9.5 2.5h5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h7M15 7h5M4 17h4M12 17h8"/><circle cx="13" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7.5 16.5 16.5 7.5M9.5 7.5h7v7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="brand" href="/">
+    <svg class="brand-mark"><use href="#mark" /></svg>
+    <span class="brand-name">Drift</span>
+    <span class="brand-pill">1.0</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#motion">Motion</a>
+    <a href="#tools">Tools</a>
+    <a href="#install">Install</a>
+  </nav>
+  <a class="btn btn-small" href="#install">
+    <svg><use href="#i-download" /></svg>
+    Download
+  </a>
+</header>
+
+<main>
+  <!-- ---------------------------------------------------------------- hero -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <p class="eyebrow reveal" data-reveal>Dynamic island · Windows 11</p>
+    <h1 class="reveal" data-reveal>Windows 11,<br /><span>meet the island.</span></h1>
+    <p class="lede reveal" data-reveal>
+      A single line at the top of your screen. Hover, and it opens into your files,
+      live hardware sensors and a focus timer. Leave, and it is gone.
+    </p>
+    <div class="cta reveal" data-reveal>
+      <a class="btn" id="download" href="/download/Drift-Setup-1.0.0.exe">
+        <svg><use href="#i-download" /></svg>
+        Download for Windows 11
+      </a>
+      <a class="btn-ghost" href="#motion">See how it moves <span aria-hidden="true">↓</span></a>
+    </div>
+    <p class="micro reveal" data-reveal>98 MB · x64 · no account, no telemetry</p>
+
+    <div class="desk reveal" data-reveal>
+      <div class="desk-sky" aria-hidden="true">
+        <span class="desk-orb a"></span>
+        <span class="desk-orb b"></span>
+        <div class="desk-win one"></div>
+        <div class="desk-win two"></div>
+        <div class="desk-taskbar">
+          <span class="tb-dot"></span>
+          <span class="tb-dot"></span>
+          <span class="tb-dot active"></span>
+          <span class="tb-dot"></span>
+          <span class="tb-sep"></span>
+          <span class="tb-time">18:00</span>
+        </div>
+      </div>
+
+      <div class="di-wrap" id="demoWrap">
+        <div class="di" id="demo" aria-label="Drift island demo">
+          <div class="di-trail t1"></div>
+          <div class="di-trail t2"></div>
+          <div class="di-surface">
+            <div class="di-idle">
+              <svg class="di-mark"><use href="#mark" /></svg>
+              <b id="demoTime">18:00</b>
+              <i id="demoMer">PM</i>
+              <span class="di-dot"></span>
+            </div>
+            <div class="di-panel">
+              <div class="di-rail">
+                <div class="di-clock"><b>18:00</b><i>PM</i></div>
+                <div class="di-date">Wed · 9 Dec</div>
+                <div class="di-greet"><span>Welcome</span><b>Alex</b></div>
+                <div class="di-railfoot"><span class="di-led"></span>CPU 27% · 54°</div>
+              </div>
+              <div class="di-body">
+                <div class="di-head"><span>Drift</span><em>1.0</em><span class="di-head-dots"><i></i><i></i><i></i></span></div>
+                <div class="di-tiles">
+                  <div class="di-tile"><svg><use href="#i-folder" /></svg><b>Files</b><span>Search this PC</span></div>
+                  <div class="di-tile hot"><svg><use href="#i-pulse" /></svg><b>Performance</b><span>Live sensors</span></div>
+                  <div class="di-tile"><svg><use href="#i-timer" /></svg><b>Focus</b><span>Deep work timer</span></div>
+                  <div class="di-tile"><svg><use href="#i-sliders" /></svg><b>Settings</b><span>Make it yours</span></div>
+                </div>
+                <div class="di-strip">
+                  <span><i>CPU</i><b>27%</b></span>
+                  <span><i>GPU</i><b>11%</b></span>
+                  <span><i>RAM</i><b>56%</b></span>
+                  <span><i>TEMP</i><b>54°</b></span>
+                  <span class="di-spark"><svg viewBox="0 0 60 16" preserveAspectRatio="none"><path d="M0 12 L8 9 L14 11 L22 5 L30 7 L37 3 L45 6 L52 4 L60 2" /></svg></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="desk-hint"><span class="pulse"></span> Hover the island</p>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------------- motion -->
+  <section class="section" id="motion">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal>01 — Motion</p>
+      <h2 data-reveal>It moves like it<br />weighs something.</h2>
+      <p class="section-lede" data-reveal>
+        Every state change is a spring, a stagger or a blur. Nothing slides on a
+        straight line. Nothing snaps.
+      </p>
+    </div>
+
+    <div class="motion-grid">
+      <article class="motion-card reveal" data-reveal>
+        <span class="motion-num">520<span>ms</span></span>
+        <h3>Spring morph</h3>
+        <p>The pill grows into the panel on a spring curve — a little past its size, then back. Width and radius settle on different clocks.</p>
+        <div class="curve"><svg viewBox="0 0 200 60"><path class="curve-line" d="M2 54 C 40 54, 58 4, 92 6 S 150 46, 176 30 S 190 30, 198 30" /></svg></div>
+      </article>
+      <article class="motion-card reveal" data-reveal>
+        <span class="motion-num">7<span>px</span></span>
+        <h3>Motion blur</h3>
+        <p>Content arrives out of focus and sharpens over 180 ms, so speed reads as speed instead of just opacity.</p>
+        <div class="blur-demo"><span>Sharp in motion</span></div>
+      </article>
+      <article class="motion-card reveal" data-reveal>
+        <span class="motion-num">45<span>ms</span></span>
+        <h3>Staggered entry</h3>
+        <p>Tiles, strip and clock land 45 ms apart. The eye follows the order without ever waiting for it.</p>
+        <div class="stagger-demo"><i></i><i></i><i></i><i></i></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------------- tools -->
+  <section class="section tools" id="tools">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal>02 — Tools</p>
+      <h2 data-reveal>Small surface.<br />Real tools.</h2>
+      <p class="section-lede" data-reveal>Four things worth putting one hover away. No widgets you will never open.</p>
+    </div>
+
+    <div class="tool-grid">
+      <article class="tool reveal" data-reveal>
+        <div class="tool-ico"><svg><use href="#i-folder" /></svg></div>
+        <h3>Files, in two letters</h3>
+        <p>A depth-three search across Desktop, Documents, Downloads, Pictures, Videos, Music and OneDrive. Arrow keys to move, Enter to open, Shift + Enter to reveal in Explorer.</p>
+        <span class="tool-tag">Local only</span>
+      </article>
+      <article class="tool reveal" data-reveal>
+        <div class="tool-ico"><svg><use href="#i-pulse" /></svg></div>
+        <h3>Sensors, every 1.5 s</h3>
+        <p>CPU load and clock, GPU utilisation and VRAM, memory, disk, network throughput and thermals — with a 24-sample sparkline for each.</p>
+        <span class="tool-tag">NVML + WMI</span>
+      </article>
+      <article class="tool reveal" data-reveal>
+        <div class="tool-ico"><svg><use href="#i-timer" /></svg></div>
+        <h3>Focus that stays shut</h3>
+        <p>A 25, 45 or 5 minute ring. It counts down inside the island, then sends one Windows notification when the session ends.</p>
+        <span class="tool-tag">25 / 45 / 5</span>
+      </article>
+      <article class="tool reveal" data-reveal>
+        <div class="tool-ico"><svg><use href="#i-sliders" /></svg></div>
+        <h3>Fullscreen aware</h3>
+        <p>Keep Drift above games and video, or let it step aside the moment a fullscreen window takes focus. One switch, remembered.</p>
+        <span class="tool-tag">Win32 watcher</span>
+      </article>
+    </div>
+
+    <figure class="shot reveal" data-reveal>
+      <img src="/assets/shot-perf.png" alt="Drift performance panel: CPU, GPU, memory, temperature, disk and network readouts with live bars" width="1600" height="880" loading="lazy" />
+      <figcaption><span>Performance</span> — six live channels, one glance.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ---------------------------------------------------------------- files -->
+  <section class="section split">
+    <figure class="shot shot-narrow reveal" data-reveal>
+      <img src="/assets/shot-files.png" alt="Drift file search showing matching documents with highlighted query and file sizes" width="1600" height="880" loading="lazy" />
+    </figure>
+    <div class="split-copy">
+      <p class="eyebrow" data-reveal>03 - Files</p>
+      <h2 data-reveal>Three letters.<br />Already there.</h2>
+      <p class="section-lede" data-reveal>
+        Search runs a depth-three scan of Desktop, Documents, Downloads, Pictures,
+        Videos, Music and OneDrive. It matches names, not contents, and shows up
+        while your hands are still on the keys.
+      </p>
+      <ul class="ticks" data-reveal>
+        <li>Local PowerShell query, nothing leaves the machine</li>
+        <li>Arrow keys to move, Enter to open, Shift + Enter to reveal</li>
+        <li>Twelve results maximum, sorted by relevance</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------------- first run -->
+  <section class="section split">
+    <div class="split-copy">
+      <p class="eyebrow" data-reveal>04 - First run</p>
+      <h2 data-reveal>It asks your<br />name once.</h2>
+      <p class="section-lede" data-reveal>
+        Then it says welcome, and remembers. The greeting lives in the left rail,
+        under the clock. That is the whole account system.
+      </p>
+      <ul class="ticks" data-reveal>
+        <li>No sign-up, no email, no cloud</li>
+        <li>Settings stored as one local JSON file</li>
+        <li>Starts with Windows if you want it to</li>
+      </ul>
+    </div>
+    <figure class="shot shot-narrow reveal" data-reveal>
+      <img src="/assets/shot-onboard.png" alt="Drift first-run screen asking for your name" width="1600" height="880" loading="lazy" />
+    </figure>
+  </section>
+
+  <!-- ---------------------------------------------------------------- install -->
+  <section class="section install" id="install">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal>05 - Install</p>
+      <h2 data-reveal>One minute,<br />then it is done.</h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal" data-reveal>
+        <span class="step-num">01</span>
+        <div><h3>Run the installer</h3><p>Drift-Setup-1.0.0.exe. Per-user install, no admin prompt.</p></div>
+      </li>
+      <li class="reveal" data-reveal>
+        <span class="step-num">02</span>
+        <div><h3>Hover the pill</h3><p>A small black capsule appears at the top of your primary display.</p></div>
+      </li>
+      <li class="reveal" data-reveal>
+        <span class="step-num">03</span>
+        <div><h3>Tell it your name</h3><p>Everything after that is one hover away. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd> pins it open.</p></div>
+      </li>
+    </ol>
+
+    <div class="download-card reveal" data-reveal>
+      <div class="dl-left">
+        <svg class="dl-mark"><use href="#mark" /></svg>
+        <div>
+          <b>Drift for Windows 11</b>
+          <span>Version 1.0.0 · x64 · 98 MB</span>
+        </div>
+      </div>
+      <a class="btn" href="/download/Drift-Setup-1.0.0.exe">
+        <svg><use href="#i-download" /></svg>
+        Download
+      </a>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------------- faq -->
+  <section class="section faq">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal>06 - Questions</p>
+      <h2 data-reveal>Fine print,<br />plainly.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="reveal" data-reveal>
+        <summary>Does it stay on top of games?</summary>
+        <p>On borderless fullscreen, yes — the island is a topmost window. Exclusive fullscreen can cover it; that is a Windows compositor limit. If you would rather it disappear, turn off “Show over fullscreen apps”.</p>
+      </details>
+      <details class="reveal" data-reveal>
+        <summary>Does it read my files?</summary>
+        <p>Only when you type in the file search. It runs a local PowerShell query against your own folders and returns file names. Nothing leaves the machine, and there is no network code in the app.</p>
+      </details>
+      <details class="reveal" data-reveal>
+        <summary>Why is the installer 98 MB?</summary>
+        <p>Drift is an Electron app: it ships a Chromium engine so the motion is frame-accurate and the UI is real HTML. That is the cost of the animation quality.</p>
+      </details>
+      <details class="reveal" data-reveal>
+        <summary>Windows warns me before installing. Why?</summary>
+        <p>The installer is not code-signed yet, so SmartScreen shows “Windows protected your PC” for a new publisher. Choose <b>More info</b> → <b>Run anyway</b>. Code signing needs a paid certificate; it is the next thing on the list.</p>
+      </details>
+      <details class="reveal" data-reveal>
+        <summary>How do I quit it?</summary>
+        <p>Right-click the Drift icon in the system tray and choose Quit, or open Settings inside the island and press Quit Drift. Closing the panel never quits the app.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="foot-brand">
+    <svg><use href="#mark" /></svg>
+    <span>Drift</span>
+  </div>
+  <p>Made for Windows 11. Built with Electron, systeminformation and a lot of cubic-bezier.</p>
+  <span class="foot-meta">1.0.0</span>
+</footer>
+
+<script src="/main.js"></script>
+</body>
+</html>

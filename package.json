@@ -1,0 +1,70 @@
+{
+  "name": "drift",
+  "productName": "Drift",
+  "version": "1.0.0",
+  "description": "A dynamic island for Windows 11.",
+  "main": "src/main/main.js",
+  "author": "Drift",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "icon": "node scripts/render-logo.mjs",
+    "shots": "node scripts/site-shots.mjs",
+    "deploy": "wrangler pages deploy site --project-name drift --branch main",
+    "pack": "electron-builder --win --dir",
+    "dist": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "systeminformation": "^5.27.11"
+  },
+  "devDependencies": {
+    "electron": "^40.0.0",
+    "electron-builder": "^26.0.12",
+    "png-to-ico": "^3.0.1",
+    "sharp": "^0.34.4",
+    "wrangler": "^4.172.1"
+  },
+  "build": {
+    "appId": "com.drift.island",
+    "productName": "Drift",
+    "copyright": "Copyright © 2026 Drift",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Drift-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Drift",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "compression": "maximum"
+  },
+  "allowScripts": {
+    "electron@40.10.6": true,
+    "sharp@0.34.5": true
+  }
+}

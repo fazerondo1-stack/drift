@@ -1,0 +1,12 @@
+node_modules/
+release/
+.download-staging/
+.wrangler/
+.tools/
+build/icon.png
+build/icon.ico
+build/tray.png
+build/tray@2x.png
+assets/icon.png
+*.log
+.DS_Store

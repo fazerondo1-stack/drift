@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <!-- Drift mark: a "D" ribbon split by a drift line -->
+  <path fill="#fff" fill-rule="evenodd" d="
+    M 300 272
+    H 620
+    C 752 272 840 368 840 504
+    C 840 634 760 722 640 742
+    L 556 486
+    C 636 500 706 512 746 486
+    C 776 466 760 414 706 396
+    C 686 389 664 386 640 386
+    H 410
+    Z"/>
+  <path fill="#fff" d="
+    M 330 570
+    H 510
+    L 390 800
+    H 210
+    Z"/>
+</svg>
